@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{% trans "Total Customers" %}</h5>
+          <p class="card-text display-4">{{ total_customers }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{% trans "Total Invoices" %}</h5>
+          <p class="card-text display-4">{{ total_invoices }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{% trans "Paid vs Unpaid" %}</h5>
+          <p class="card-text">
+            <span class="text-success">{{ paid_invoices }} {% trans "Paid" %}</span> / 
+            <span class="text-danger">{{ unpaid_invoices }} {% trans "Unpaid" %}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Montants -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{% trans "Total Amount Invoiced" %}</h5>
+          <p class="card-text display-5">{{ total_amount|floatformat:2 }} {{ currency_symbol }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{% trans "Average Invoice Amount" %}</h5>
+          <p class="card-text display-5">{{ average_amount|floatformat:2 }} {{ currency_symbol }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtre -->
+  <div class="row mb-5">
+    <div class="col-md-12">
+      <form class="form-inline" method="get" action="{% url 'statistics' %}">
+        <div class="form-group mr-3">
+          <label for="from">{% trans "From:" %}</label>
+          <input type="date" class="form-control ml-2" id="from" name="from" value="{{ date_from }}">
+        </div>
+        <div class="form-group mr-3">
+          <label for="to">{% trans "To:" %}</label>
+          <input type="date" class="form-control ml-2" id="to" name="to" value="{{ date_to }}">
+        </div>
+        <div class="form-group mr-3">
+          <label for="type">{% trans "Invoice Type" %}</label>
+          <select class="form-control ml-2" id="type" name="invoice_type">
+            <option value="">{% trans "All" %}</option>
+            {% for t, label in Invoice.INVOICE_TYPE %}
+              <option value="{{ t }}"
+                {% if invoice_type == t %} selected {% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">{% trans "Apply Filters" %}</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{% trans "Monthly Invoiced Amount" %}</h5>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{% trans "Invoices by Type" %}</h5>
+          <canvas id="byTypeChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Inclure Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Données pour le graphique mensuel
+    const monthlyLabels = [
+      {% for m in monthly %}
+        "{{ m.month|date:'F Y' }}"{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
+    const monthlyData = [
+      {% for m in monthly %}
+        {{ m.monthly_sum }}{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    const ctxMonthly = document.getElementById('monthlyChart').getContext('2d');
+    new Chart(ctxMonthly, {
+      type: 'line',
+      data: {
+        labels: monthlyLabels,
+        datasets: [{
+          label: "{% trans 'Total invoiced per month' %}",
+          data: monthlyData,
+          backgroundColor: 'rgba(54, 162, 235, 0.2)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 2,
+          fill: true,
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    // Données pour le graphique par type
+    const byTypeLabels = [
+      {% for t in by_type %}
+        "{% if t.invoice_type == 'I' %}{% trans 'Invoice' %}{% elif t.invoice_type == 'P' %}{% trans 'Proforma' %}{% elif t.invoice_type == 'R' %}{% trans 'Receipt' %}{% else %}{{ t.invoice_type }}{% endif %}"{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
+    const byTypeData = [
+      {% for t in by_type %}
+        {{ t.count }}{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    const ctxType = document.getElementById('byTypeChart').getContext('2d');
+    new Chart(ctxType, {
+      type: 'pie',
+      data: {
+        labels: byTypeLabels,
+        datasets: [{
+          label: "{% trans 'Invoices by Type' %}",
+          data: byTypeData,
+          backgroundColor: [
+            'rgba(75, 192, 192, 0.7)',
+            'rgba(255, 205, 86, 0.7)',
+            'rgba(255, 99, 132, 0.7)',
+            // ajouter d'autres couleurs si plus de types
+          ],
+          borderColor: '#fff',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+  });
+</script>
+
+{% endblock %}

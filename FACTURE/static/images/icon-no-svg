@@ -1,0 +1,5 @@
+{% if facture.paid %}
+                     <img src="{% static 'images/icon-yes.svg' %}" alt="True">
+                  {% else %}
+                     <img src="{% static 'images/icon-no.svg' %}" alt="False">
+                  {% endif %}

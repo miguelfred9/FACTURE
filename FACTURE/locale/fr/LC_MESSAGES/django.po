@@ -1,0 +1,365 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-10 21:32+0100\n"
+"PO-Revision-Date: 2025-09-11 00:00+0000\n"
+"Last-Translator: Ton Nom <ton@email.com>\n"
+"Language-Team: Français <LL@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+
+msgid "French"
+msgstr "Français"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "HOOYIA INVOICE SYSTEM"
+msgstr "SYSTÈME DE FACTURATION HOOYIA"
+
+msgid "Male"
+msgstr "Masculin"
+
+msgid "Feminine)"
+msgstr "Féminin"
+
+msgid "RECEIPT"
+msgstr "REÇU"
+
+msgid "PROFORMA INVOICE"
+msgstr "FACTURE PROFORMA"
+
+msgid "INVOICE"
+msgstr "FACTURE"
+
+msgid "Change made successfully."
+msgstr "Modification effectuée avec succès."
+
+msgid "The deletion was successful."
+msgstr "La suppression a été effectuée avec succès."
+
+msgid "Add Administrator"
+msgstr "Ajouter un administrateur"
+
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Confirm Password"
+msgstr "Confirmer le mot de passe"
+
+msgid "Create Administrator"
+msgstr "Créer un administrateur"
+
+msgid "Back to Dashboard"
+msgstr "Retour au tableau de bord"
+
+msgid "Register a new customer"
+msgstr "Enregistrer un nouveau client"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "customer first and last name"
+msgstr "nom et prénom du client"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "customer email"
+msgstr "e-mail du client"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "customer phone"
+msgstr "téléphone du client"
+
+msgid "Sex"
+msgstr "Sexe"
+
+msgid "Choose the gender .."
+msgstr "Choisir le sexe .."
+
+msgid "Feminine"
+msgstr "Féminin"
+
+msgid "Age"
+msgstr "Âge"
+
+msgid "Choose the age range .."
+msgstr "Choisir la tranche d'âge .."
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "customer address"
+msgstr "adresse du client"
+
+msgid "City"
+msgstr "Ville"
+
+msgid "customer city"
+msgstr "ville du client"
+
+msgid "Zip code"
+msgstr "Code postal"
+
+msgid "customer zip code"
+msgstr "code postal du client"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Register a new invoice"
+msgstr "Enregistrer une nouvelle facture"
+
+msgid "Customer"
+msgstr "Client"
+
+msgid "choose the customer..."
+msgstr "choisir le client..."
+
+msgid "Invoice Type"
+msgstr "Type de facture"
+
+msgid "choose the invoice type..."
+msgstr "choisir le type de facture..."
+
+msgid "Item name"
+msgstr "Nom de l'article"
+
+msgid "Quantity"
+msgstr "Quantité"
+
+msgid "Unit price"
+msgstr "Prix unitaire"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Comments"
+msgstr "Commentaires"
+
+msgid "Add a new item line"
+msgstr "Ajouter une nouvelle ligne d'article"
+
+msgid "Remove last item line"
+msgstr "Supprimer la dernière ligne d'article"
+
+msgid "Facture"
+msgstr "Facture"
+
+msgid "INVOICE SYSTEM"
+msgstr "SYSTÈME DE FACTURATION"
+
+msgid "Toggle navigation"
+msgstr "Basculer la navigation"
+
+msgid "Languages"
+msgstr "Langues"
+
+msgid "More options"
+msgstr "Plus d'options"
+
+msgid "Add customer"
+msgstr "Ajouter un client"
+
+msgid "Add admin"
+msgstr "Ajouter un administrateur"
+
+msgid "Statistics"
+msgstr "Statistiques"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Invoice System"
+msgstr "Système de Facturation"
+
+msgid "A secure and flexible invoicing system built to handle modern business needs."
+msgstr "Un système de facturation sécurisé et flexible conçu pour répondre aux besoins des entreprises modernes."
+
+msgid "Quick Links"
+msgstr "Liens rapides"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Customers"
+msgstr "Clients"
+
+msgid "Invoices"
+msgstr "Factures"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "All rights reserved."
+msgstr "Tous droits réservés."
+
+msgid "Privacy Policy"
+msgstr "Politique de confidentialité"
+
+msgid "Terms of Service"
+msgstr "Conditions d'utilisation"
+
+msgid "Search..."
+msgstr "Rechercher..."
+
+msgid "Customer's Name"
+msgstr "Nom du client"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Paid"
+msgstr "Payée"
+
+msgid "Type of Invoice"
+msgstr "Type de facture"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Not paid"
+msgstr "Non payée"
+
+msgid "Detail"
+msgstr "Détail"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Modify"
+msgstr "Modifier"
+
+msgid "Item pagination"
+msgstr "Pagination des éléments"
+
+msgid "current"
+msgstr "actuel"
+
+msgid "No invoice found."
+msgstr "Aucune facture trouvée."
+
+msgid "Modification"
+msgstr "Modification"
+
+msgid "This bill has been paid?"
+msgstr "Cette facture a-t-elle été payée ?"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "No"
+msgstr "Non"
+
+msgid "Delete Invoice"
+msgstr "Supprimer la facture"
+
+msgid "Are you sure you want to delete the invoice?"
+msgstr "Êtes-vous sûr de vouloir supprimer cette facture ?"
+
+msgid "Invoice"
+msgstr "Facture"
+
+msgid "Cameroon, Douala"
+msgstr "Cameroun, Douala"
+
+msgid "Cameroon"
+msgstr "Cameroun"
+
+msgid "Items"
+msgstr "Articles"
+
+msgid "Product ID"
+msgstr "ID produit"
+
+msgid "Quantities"
+msgstr "Quantités"
+
+msgid "Unit Price"
+msgstr "Prix unitaire"
+
+msgid "Subtotal"
+msgstr "Sous-total"
+
+msgid "Comment"
+msgstr "Commentaire"
+
+msgid "Shipment & Handling"
+msgstr "Expédition & manutention"
+
+msgid "Tax"
+msgstr "Taxe"
+
+msgid "PAID"
+msgstr "PAYÉE"
+
+msgid "Thank you for your purchase"
+msgstr "Merci pour votre achat"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Print"
+msgstr "Imprimer"
+
+msgid "Total Customers"
+msgstr "Nombre total de clients"
+
+msgid "Total Invoices"
+msgstr "Nombre total de factures"
+
+msgid "Paid vs Unpaid"
+msgstr "Payées vs Non payées"
+
+msgid "Unpaid"
+msgstr "Non payées"
+
+msgid "Total Amount Invoiced"
+msgstr "Montant total facturé"
+
+msgid "Average Invoice Amount"
+msgstr "Montant moyen des factures"
+
+msgid "From:"
+msgstr "De :"
+
+msgid "To:"
+msgstr "À :"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "Apply Filters"
+msgstr "Appliquer les filtres"
+
+msgid "Monthly Invoiced Amount"
+msgstr "Montant facturé mensuel"
+
+msgid "Invoices by Type"
+msgstr "Factures par type"
+
+msgid "Total invoiced per month"
+msgstr "Total facturé par mois"
+
+msgid "Proforma"
+msgstr "Proforma"
+
+msgid "Receipt"
+msgstr "Reçu"
